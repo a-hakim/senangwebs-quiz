@@ -10,13 +10,15 @@ package: senangwebs-quiz
 ## Quick Reference
 
 - **Purpose**: Declarative quiz engine with multiple question types and feedback modes
-- **Entry**: `dist/swq.min.js`
+- **Entry**: `src/js/swq.js` → `dist/swq.min.js` (main), `dist/swq.js`, `dist/swq.css`, `dist/swq.min.css`
+- **Global**: `SWQ`
+- **Types**: `types/swq.d.ts`
 - **Dependencies**: none
-- **Scripts**: `npm run test`, `npm run build`, `npm run dev`
+- **Scripts**: `npm test`, `npm run build`, `npm run dev`, `npm run prepack`
 
 ## Workflow
 
-Start in `C:\wamp64\www\sw-libraries\senangwebs-quiz`. Read `README.md`, `package.json`, and touched source files. Match existing patterns, CSS prefix `swq-`.
+Work from the repository root. Read `README.md`, `package.json`, and the source files you will touch before editing. Match existing patterns and the `swq-` CSS prefix.
 
 ## HTML Data Attributes
 
@@ -66,12 +68,14 @@ quiz.destroy()           // cleanup
 - Form safety: generated buttons must use `type="button"`
 - Validate data attributes at init: warn on missing required fields
 - Test all 5 question types with each feedback mode combination
-- Timer behavior: pause on question change? continue? per-quiz or per-question?
+- Timer behavior: the timer is per quiz. One deadline is set when the quiz starts, it keeps running across question changes, and expiry ends the quiz with `time_up`. Invalid or negative values disable the timer with a warning
 
 ## Validation
 
 ```bash
 npm run build
-npm test        # build + Node regression tests
-npm run dev     # for browser verification
+npm run dev     # browser verification
+npm test        # runs the build, then the node --test regression tests
 ```
+
+Ask the user before running any unit tests, including scripts that run them, unless they have already allowed it in this session.
